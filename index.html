@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+</head>
+<body class="locked">
+    <!-- Floating Background Animations -->
+    <div class="bg-animations" id="bg-animations"></div>
+
+    <!-- INTRO SECTION -->
+    <section id="intro-section">
+        <div id="start-screen" onclick="startJourney()">
+            <h1>Tap to begin... 🫶</h1>
+        </div>
+
+        <div id="scene" class="hidden">
+            <div class="intro-content">
+                <h1 class="intro-title">Happy Birthday to my partner in crime!❤️</h1>
+                
+                <!-- 3D Spinning Picture Carousel -->
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-item" style="--i:1;">
+                            <img src="intro1.jpg" onerror="this.src='https://via.placeholder.com/200x250/f8bbd0/ffffff?text=Pic+1'">
+                        </div>
+                        <div class="carousel-item" style="--i:2;">
+                            <img src="intro2.jpg" onerror="this.src='https://via.placeholder.com/200x250/e1bee7/ffffff?text=Pic+2'">
+                        </div>
+                        <div class="carousel-item" style="--i:3;">
+                            <img src="intro3.jpg" onerror="this.src='https://via.placeholder.com/200x250/ce93d8/ffffff?text=Pic+3'">
+                        </div>
+                        <div class="carousel-item" style="--i:4;">
+                            <img src="intro4.jpg" onerror="this.src='https://via.placeholder.com/200x250/ba68c8/ffffff?text=Pic+4'">
+                        </div>
+                        <div class="carousel-item" style="--i:5;">
+                            <img src="intro5.jpg" onerror="this.src='https://via.placeholder.com/200x250/f48fb1/ffffff?text=Pic+5'">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-celebration-btn" class="hidden" onclick="unlockScroll()">Start the Celebration! ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery-section">
+        <h2 class="section-title">Our Memories 📸</h2>
+        <p class="section-subtitle">Tap each picture for a letter...</p>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Images injected by JS -->
+        </div>
+    </section>
+
+    <!-- FINAL MESSAGE SECTION -->
+    <section id="final-section">
+        <button id="wait-more-btn" onclick="startSurpriseFlow()">Wait, there is more! 💌</button>
+        
+        <div id="surprise-flow-container" class="hidden">
+            
+            <!-- STEP 1: Are you ready? -->
+            <div id="surprise-step-1" class="surprise-step">
+                <h2>ARE YOU READY FOR A LITTLE SURPRISE? 👀</h2>
+                <div class="surprise-buttons">
+                    <button class="yes-btn" onclick="nextSurprise(2)">Yes ❤️</button>
+                    <button class="yes-btn" onclick="nextSurprise(2)">Of Course ☺️</button>
+                    <button id="no-btn" onmouseover="dodgeNo()">No 😝</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: First Chat -->
+            <div id="surprise-step-2" class="surprise-step hidden">
+                <h2>DO YOU REMEMBER OUR FIRST CHAT? </h2>
+                <div class="chat-layout">
+                    <img src="firstconvo.jfif" alt="First Chat Screenshot" onerror="this.src='https://via.placeholder.com/300x400/e1bee7/ffffff?text=Your+Chat+Screenshot'">
+                    <div class="chat-text">
+                        <p>I still smile when I remember this conversation 😅</p>
+                        <p>One of my favorite memories with you... simple, funny, and unforgettable.</p>
+                    </div>
+                </div>
+                <button class="next-step-btn" onclick="nextSurprise(3)">Next</button>
+            </div>
+
+            <!-- STEP 3: Collage & Poem -->
+            <div id="surprise-step-3" class="surprise-step hidden">
+                <div class="collage-layout">
+                    <div class="poem">
+                        <h3>Happy Birthday, Lobster 🫶</h3>
+                        <p>Today is all about you, your smile, your happiness, and the beautiful person you are.</p>
+                        <p>Thank you for being part of my life and making every moment special.</p>
+                        <p>I feel lucky to have you, and I hope this year brings you endless happiness, success, and love.</p>
+                        <p>Keep smiling, keep shining, and always stay the amazing person you are.</p>
+                        <p>I love you more than words can say.</p>
+                        <p>Once again,<br>Happy Birthday Honey Lobster 🫶🎉</p>
+                    </div>
+                    <div class="heart-collage-container">
+                        <img src="collage.jfif" alt="Heart Collage" onerror="this.src='https://via.placeholder.com/400x400/f8bbd0/ffffff?text=Heart+Collage'">
+                    </div>
+                </div>
+                <button class="next-step-btn" onclick="nextSurprise(4)">Next</button>
+            </div>
+
+            <!-- STEP 4: The Envelope -->
+            <div id="surprise-step-4" class="surprise-step hidden">
+                <div id="envelope-container">
+                    <h2 class="envelope-title">A Letter For You!</h2>
+                    <div class="envelope-wrapper" onclick="openEnvelope()">
+                        <div class="envelope" id="the-envelope">
+                            <div class="flap"></div>
+                            <div class="pocket"></div>
+                            <div class="seal">🎀</div>
+                        </div>
+                    </div>
+                    <p class="envelope-hint">(tap on the envelope to open)</p>
+                </div>
+
+                <!-- THE ACTUAL FINAL LETTER INSIDE -->
+                <div id="final-message-container" class="hidden">
+                    <div class="final-letter">
+                        <h2>My Dearest,</h2>
+                        <p>You thought that was it? I just wanted to say one more time how incredibly special you are to me.</p>
+                        <p>I hope this little website made you smile as much as you make me smile every single day. I poured my heart into this because you deserve the world.</p>
+                        <p>Happy Birthday, I love you infinitely! 🫶</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LOVE LETTER MODAL -->
+    <div id="letter-modal" class="hidden">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-image">
+                <img id="modal-img" src="" alt="Memory">
+            </div>
+            <div class="modal-text">
+                <h3 id="modal-title">Love Letter</h3>
+                <p id="modal-body">Your sweet message here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
